@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CyberPulse — Ban the Payout, Audit the Gate (2026-12-11)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#0a0a0c; --bg-card:#16161a; --text-primary:#e8e6e3; --text-secondary:#9a9a9e; --text-muted:#5a5a5e;
+  --accent:#e8a634; /* weekend gold */
+  --accent-secondary:#c8372d; /* red reserved for logo accents only */
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-primary);color:var(--text-primary);font-family:'Source Serif 4',serif;line-height:1.6}
+.container{max-width:760px;margin:0 auto;padding:24px}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:0;z-index:10}
+header{margin-top:12px;opacity:0;animation:fadeIn .8s ease .1s forwards}
+.masthead{display:flex;justify-content:space-between;align-items:center;color:var(--text-secondary);font-family:'IBM Plex Mono',monospace;font-size:12px}
+.logo{font-weight:600;letter-spacing:1px;color:var(--text-primary)}
+.dateline{color:var(--text-secondary)}
+.episode-label{margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--text-secondary)}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:40px;line-height:1.1;margin:10px 0 6px 0}
+h1 em{color:var(--accent);font-style:normal}
+.subtitle{font-style:italic;color:var(--text-secondary);margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);padding:6px 10px;border-radius:999px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent)}
+.badge .dot{width:6px;height:6px;border-radius:999px;background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.section-break{display:flex;align-items:center;gap:12px;margin:28px 0;color:var(--text-secondary)}
+.section-break:before,.section-break:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent, var(--accent) 40%, transparent)}
+.emphasis{border-left:3px solid var(--accent);padding-left:24px;font-style:italic;color:var(--text-secondary)}
+.card{background:var(--bg-card);border:1px solid #202024;border-left:3px solid var(--accent);padding:14px 16px;border-radius:6px;margin:14px 0}
+.q-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.sources{margin-top:28px}
+.sources h3{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--text-secondary)}
+.sources ol{padding-left:18px}
+.sources li{margin:8px 0}
+footer{margin:36px 0;color:var(--text-muted);text-align:center;font-family:'IBM Plex Mono',monospace}
+@keyframes fadeIn{to{opacity:1}}
+@media (max-width:640px){h1{font-size:32px}}
+</style>
+<script>
+addEventListener('scroll',()=>{
+  const h=document.documentElement, s=h.scrollTop, t=h.scrollHeight-h.clientHeight;
+  document.querySelector('.progress').style.width=(s/t*100)+'%'
+});
+</script>
+</head>
+<body>
+<div class="progress"></div>
+<div class="container">
+  <header>
+    <div class="masthead">
+      <div class="logo">CyberPulse</div>
+      <div class="dateline">Friday, December 11, 2026</div>
+    </div>
+    <div class="episode-label">Board‑Level Strategic Brief</div>
+    <h1>Ban the <em>Payout</em>, Audit the Gate</h1>
+    <div class="subtitle">Governance is catching up to exposure economics as attackers exploit common gatekeepers within hours of disclosure.</div>
+    <div class="badge"><span class="dot"></span> Emerging Risks • Board Audience</div>
+  </header>
+
+  <div class="section-break">This week’s signal</div>
+  <p class="emphasis">Payment policy is strategy. A major government is moving to outlaw ransom payments for public bodies, directly attacking the extortion business model. At the same time, exploitation against mail gateways, legacy web frameworks, service desks, and virtualization controllers shows how quickly disclosure becomes intrusion without pre‑planned guardrails.</p>
+
+  <div class="section-break">What changed</div>
+  <p>A widely deployed email filtering appliance is under active exploitation via crafted header fields that enable command execution as the top system user. There is no configuration hardening that neutralizes the flaw; mitigation requires the vendor’s engine update and then an <em>assume‑compromised</em> mindset: rebuild where feasible, rotate any credentials reachable from that host, and verify from logs stored off the device.</p>
+  <p>A newly patched flaw in classic web framework components running on legacy servers moved from proof‑of‑concept to mass exploitation in hours. Even after patching, previously stolen machine keys can reopen doors, making secret rotation and attestations a core step, not an optional afterthought.</p>
+  <p>Exploitation attempts began essentially a day after an IT service management platform shipped a critical remote code execution fix — a now‑routine pattern that collapses the defender’s advantage window to hours. And a recently patched authentication bypass in a leading virtualization control server has been used to mint administrative tokens and pivot into directory services.</p>
+  
+  <div class="section-break">Board questions</div>
+  <div class="card">
+    <div class="q-label">Question 1</div>
+    <p>Is our payment policy an operational control or a board‑level exception? Under what exact conditions would we ever authorize a payment, and who must attest?</p>
+  </div>
+  <div class="card">
+    <div class="q-label">Question 2</div>
+    <p>Can we rotate secrets and session material for mail, web, identity, and virtualization within one business day — and prove that rotation completed?</p>
+  </div>
+  <div class="card">
+    <div class="q-label">Question 3</div>
+    <p>Are management planes reachable only through strongly enforced policy and separate interfaces, with short‑lived tokens and attested admin paths?</p>
+  </div>
+  <div class="card">
+    <div class="q-label">Question 4</div>
+    <p>Do we control and retain off‑device logs for all gatekeepers so we can prove negative after a rebuild, rather than relying on potentially tampered evidence?</p>
+  </div>
+
+  <div class="section-break">Why it matters</div>
+  <p>Routine release trains in core enterprise stacks now regularly carry defects whose exploitation yields remote code execution or silent data access. Boards should assume at least one business‑critical stack each quarter will present a privilege path and rehearse response ahead of time. Meanwhile, the criminal economy continues to leverage perimeter devices as stepping stones into identity, virtualization, and backups — where encryption and extortion become cheap.</p>
+
+  <div class="section-break">Sources</div>
+  <div class="sources">
+    <h3>Selected reporting and advisories</h3>
+    <ol>
+      <li><strong>Cisco</strong>: <a class="source-item" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW">Secure Email Gateway advisory (CVE‑2026‑131530)</a></li>
+      <li><strong>SecurityWeek</strong>: <a class="source-item" href="https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/">Exploited Secure Email Gateway vulnerability</a></li>
+      <li><strong>The Hacker News</strong>: <a class="source-item" href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html">Mass exploitation of classic ASP.NET on IIS</a></li>
+      <li><strong>SecurityWeek</strong>: <a class="source-item" href="https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/">NemesIIS exploitation surges</a></li>
+      <li><strong>Broadcom/VMware</strong>: <a class="source-item" href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495">vCenter authentication bypass advisory</a></li>
+      <li><strong>SecurityWeek</strong>: <a class="source-item" href="https://www.securityweek.com/sap-patches-critical-flaws-on-december-2026-patch-day/">SAP December critical notes</a></li>
+      <li><strong>BleepingComputer</strong>: <a class="source-item" href="https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/">Ransomware staging server exposed</a></li>
+      <li><strong>The Hacker News</strong>: <a class="source-item" href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html">Ivanti ITSM exploitation attempts post‑patch</a></li>
+    </ol>
+  </div>
+
+  <footer>
+    <div>Written edition for Friday, December 11, 2026 • CyberPulse</div>
+  </footer>
+</div>
+</body>
+</html>
